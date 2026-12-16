@@ -1,0 +1,99 @@
+# The Bridge registry: which projects exist, which workspace each belongs to,
+# its colour on the map, and which folders on which hosts belong to it.
+#
+# Read by the Bridge hub on fawkes (joevaughan/bridge, docs/PHASE1.md section 1).
+# The hub re-reads this file every 5 minutes; a file that fails validation is
+# ignored and the last good one stays in force.
+#
+# Rules
+#   id      lower-case letters, digits and hyphens; also matches the project
+#           part of a bridge-session label (bridge-session <id> <role>)
+#   colour  #RRGGBB
+#   paths   a session whose working folder is inside one of these belongs to
+#           the project; the longest match wins; `host` may be left out
+#   ORDER   the order of `projects` is the order of clusters on the map
+
+version: 1
+
+workspaces:
+  - id: drveoj
+    name: DrVeoj
+  - id: tintean
+    name: Tinteán
+  - id: bridge
+    name: The Bridge
+
+projects:
+  # --- DrVeoj -------------------------------------------------------------
+  - id: quills-and-swoon
+    name: Quills & Swoon
+    workspace: drveoj
+    colour: "#B197FC"
+    paths:
+      - { host: fyre, path: 'E:\src\veoj\quills-and-swoon' }
+
+  - id: back-issues
+    name: Back Issues
+    workspace: drveoj
+    colour: "#E879F9"
+    paths:
+      - { host: fyre, path: 'E:\src\veoj\BackIssues' }
+      - { host: fyre, path: 'E:\src\veoj\BackIssues-Press' }
+
+  - id: sparks-and-shrapnel
+    name: Sparks & Shrapnel
+    workspace: drveoj
+    colour: "#FB7185"
+    paths: []            # TODO: add the podcast's folder(s)
+
+  - id: songs
+    name: Songs
+    workspace: drveoj
+    colour: "#A3E635"
+    paths: []            # TODO: add the songs folder(s)
+
+  - id: lattice
+    name: Lattice
+    workspace: drveoj
+    colour: "#34D399"
+    paths:
+      - { host: fyre, path: 'E:\src\veoj\Lattice' }      # assumed: beside BackIssues
+
+  - id: azeroth-canon
+    name: Azeroth Canon
+    workspace: drveoj
+    colour: "#22D3EE"
+    paths:
+      - { host: fyre, path: 'E:\src\veoj\azeroth-canon' }
+
+  - id: drveoj-com
+    name: drveoj.com
+    workspace: drveoj
+    colour: "#60A5FA"
+    paths: []            # TODO: add the site's folder(s)
+
+  # --- Tinteán ------------------------------------------------------------
+  - id: tintean
+    name: Tinteán
+    workspace: tintean
+    colour: "#38BDF8"
+    paths:
+      - { host: pyra, path: /home/joev/src/tintean }
+      - { host: fyre, path: 'E:\src\joev\tintean' }
+
+  # --- The Bridge ---------------------------------------------------------
+  - id: bridge
+    name: Bridge
+    workspace: bridge
+    colour: "#818CF8"
+    paths:
+      - { host: fyre, path: 'E:\src\joev\bridge' }
+      - { host: pyra, path: /home/joev/src/bridge }
+      - { host: feng, path: /Users/joev/src/bridge }
+
+  - id: agent-shell
+    name: agent-shell
+    workspace: bridge
+    colour: "#2DD4BF"
+    paths:
+      - { host: fyre, path: 'C:\Users\joev.8TY20\my-agent' }
